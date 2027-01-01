@@ -31,17 +31,17 @@ button{font:inherit;color:inherit;cursor:pointer;border:0;background:none}
 h1{font-size:clamp(36px,5.4vw,62px);line-height:1.28}
 h1 em{font-style:normal;color:#eab45a}
 .hero p{font-size:18px;margin:18px 0 30px;max-width:34ch;color:#d5dbe4}
-.stage{background:#cbb48c;min-height:430px;display:grid;place-items:center;padding:24px;overflow:hidden}
-.stage svg{width:min(340px,82%);height:auto}
+.stage{position:relative;min-height:430px;overflow:hidden}
+.stage img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:85% 50%}
 .facts{display:flex;flex-wrap:wrap;justify-content:space-between;gap:6px 24px;padding:14px 0;border-bottom:1px dashed #9d8e6f;font-size:15px;color:var(--muted)}
 section{padding-top:68px;scroll-margin-top:12px}
 h2{font-size:34px;line-height:1.35;margin-bottom:6px}
 .sub{color:var(--muted);margin-bottom:28px}
 .grid{display:grid;grid-template-columns:repeat(3,1fr);gap:28px}
 .item{display:flex;flex-direction:column}
-.shot{aspect-ratio:4/5;display:grid;place-items:center;overflow:hidden}
-.shot svg{width:78%;height:auto;transition:transform .35s}
-.item:hover .shot svg{transform:translateY(-6px)}
+.shot{aspect-ratio:4/5;overflow:hidden;background:var(--line)}
+.shot img{display:block;width:100%;height:100%;object-fit:cover;transition:transform .45s}
+.item:hover .shot img{transform:scale(1.04)}
 .line{display:flex;justify-content:space-between;align-items:baseline;gap:12px;margin-top:14px;border-bottom:1px solid var(--ink);padding-bottom:6px}
 .item h3{font-size:23px}
 .price{font-size:23px;white-space:nowrap}
@@ -76,7 +76,7 @@ input,select,textarea{width:100%;font:inherit;padding:10px;background:#fff;borde
 @media(min-width:721px){body{padding-bottom:0}}
 @media(max-width:720px){
 .wrap{padding:0 16px}header{gap:12px}header a{display:none}
-.hero{grid-template-columns:1fr;margin-top:16px}.hero .copy{padding:32px 22px 38px}.stage{order:-1;min-height:280px}.stage svg{width:220px}
+.hero{grid-template-columns:1fr;margin-top:16px}.hero .copy{padding:32px 22px 38px}.stage{order:-1;min-height:280px}
 .facts{display:block}
 .grid{grid-template-columns:1fr;gap:40px}.split{grid-template-columns:1fr;gap:40px;margin-top:56px}
 .bar{display:flex}}
@@ -100,7 +100,7 @@ input,select,textarea{width:100%;font:inherit;padding:10px;background:#fff;borde
     <p>বাজার, অফিস আর টিফিনের জন্য তিন মাপের ব্যাগ। হাতে পেয়ে দেখে তারপর টাকা দিন।</p>
     <a class="btn" href="#shop">ব্যাগগুলো দেখুন</a>
   </div>
-  <div class="stage" id="art" aria-hidden="true"></div>
+  <div class="stage"><img src="img/hero.jpg" alt="আলমারিতে ঝোলানো পাটের ব্যাগ"></div>
 </div>
 <div class="facts"><span>ক্যাশ অন ডেলিভারি</span><span>ঢাকার ভেতরে ৳৭০, বাইরে ৳১৩০</span><span>ভেজা কাপড়ে মুছলেই পরিষ্কার</span></div>
 
@@ -129,7 +129,7 @@ input,select,textarea{width:100%;font:inherit;padding:10px;background:#fff;borde
 </div>
 </div>
 
-<footer><b>পাটঘর</b>নমুনা পেজটি বানিয়েছে MN Growth</footer>
+<footer><b>পাটঘর</b>নমুনা পেজটি বানিয়েছে MN Growth<br>ফটো: Unsplash</footer>
 
 <div class="bar"><b>ঝুড়িতে <span class="count">০</span>টা</b><button class="btn" data-cart>অর্ডার করুন</button></div>
 
@@ -155,34 +155,12 @@ input,select,textarea{width:100%;font:inherit;padding:10px;background:#fff;borde
 <script>
 const bn=n=>n.toLocaleString('bn-BD');
 const $=s=>document.querySelector(s);
-let uid=0;
-// jute bag: woven texture, stitched hem, rope handles, block-printed band
-function bag(c,w,h,band){
-  const id='w'+(uid++),x=120-w/2,y=262-h,k=w*.04;
-  const shape=`M${x+k} ${y}H${x+w-k}L${x+w} 262Q120 270 ${x} 262Z`;
-  const handle=d=>`<path d="M${120-w*.24} ${y+14}C${120-w*.24} ${y-h*.42+d} ${120+w*.24} ${y-h*.42+d} ${120+w*.24} ${y+14}" fill="none" stroke="#6f5129" stroke-width="9" stroke-linecap="round"/><path d="M${120-w*.24} ${y+14}C${120-w*.24} ${y-h*.42+d} ${120+w*.24} ${y-h*.42+d} ${120+w*.24} ${y+14}" fill="none" stroke="#b08a54" stroke-width="3" stroke-dasharray="3 5"/>`;
-  let print='';
-  const by=y+h*.52;
-  for(let i=x+18;i<x+w-12;i+=22) print+=`<path d="M${i} ${by-7}l6 7-6 7-6-7z" fill="#f3e6c8"/><circle cx="${i+11}" cy="${by}" r="2" fill="#f3e6c8"/>`;
-  return `<svg viewBox="0 0 240 290" aria-hidden="true">
-<defs><pattern id="${id}" width="6" height="6" patternUnits="userSpaceOnUse"><path d="M0 1.500H6M0 4.500H6" stroke="#000" stroke-opacity=".13"/><path d="M1.500 0V6" stroke="#fff" stroke-opacity=".16"/><path d="M4.500 0V6" stroke="#000" stroke-opacity=".07"/></pattern></defs>
-<ellipse cx="128" cy="270" rx="${w*.6}" ry="8" fill="#000" opacity=".16"/>
-${handle(-10)}
-<path d="${shape}" fill="${c}"/><path d="${shape}" fill="url(#${id})"/>
-<path d="M${x+w*.8} ${y}H${x+w-k}L${x+w} 262Q${x+w*.9} 266 ${x+w*.8} 266Z" fill="#000" opacity=".14"/>
-<rect x="${x+k*.55}" y="${by-17}" width="${w-k*1.100}" height="34" fill="${band}"/>${print}
-${handle(12)}
-<path d="M${x+k} ${y+14}H${x+w-k}" stroke="#f1e3c2" stroke-width="1.600" stroke-dasharray="6 4" opacity=".8"/>
-</svg>`;
-}
-$('#art').innerHTML=bag('#a8773f',176,168,'#1f3552');
-
 const items=[
-  {name:'টিফিন ব্যাগ',text:'টিফিন বক্স আর পানির বোতল ধরে যায়।',price:220,c:'#b98d52',w:118,h:112,band:'#a8402c',bg:'#e7d9bd'},
-  {name:'অফিস টোট',text:'ফাইল, খাতা আর রোজকার টুকিটাকির জন্য।',price:450,c:'#5c7050',w:148,h:172,band:'#2c3b29',bg:'#d9d3c0'},
-  {name:'বাজারের ব্যাগ',text:'চওড়া তলা আর মোটা হাতল, সপ্তাহের বাজারের জন্য।',price:350,c:'#a5553a',w:190,h:160,band:'#5c2a1d',bg:'#ead3c2'}
+  {name:'টিফিন ব্যাগ',text:'তরমুজ ছাপার ছোট ব্যাগ, টিফিন আর ফল নেওয়ার জন্য।',price:220,img:'tiffin',pos:'50% 55%'},
+  {name:'অফিস ব্যাগ',text:'ল্যাপটপ আর ফাইলের জন্য, কাঁধে ঝোলানোর ফিতাসহ।',price:450,img:'office',pos:'66% 50%'},
+  {name:'বাজারের ব্যাগ',text:'পাকানো সাদা হাতল, সপ্তাহের বাজারের জন্য।',price:350,img:'market',pos:'35% 50%'}
 ];
-$('#products').innerHTML=items.map((p,i)=>`<article class="item"><div class="shot" style="background:${p.bg}">${bag(p.c,p.w,p.h,p.band)}</div><div class="line"><h3>${p.name}</h3><span class="price">৳${bn(p.price)}</span></div><p>${p.text}</p><button class="add" data-add="${i}">ঝুড়িতে রাখুন</button></article>`).join('');
+$('#products').innerHTML=items.map((p,i)=>`<article class="item"><div class="shot"><img src="img/${p.img}.jpg" alt="${p.name}" style="object-position:${p.pos}" loading="lazy"></div><div class="line"><h3>${p.name}</h3><span class="price">৳${bn(p.price)}</span></div><p>${p.text}</p><button class="add" data-add="${i}">ঝুড়িতে রাখুন</button></article>`).join('');
 
 const qty=[0,0,0];
 function render(){
