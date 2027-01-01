@@ -4,11 +4,11 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex">
-<title>কিউবঘর | পাজল কিউবের দোকান (ডেমো)</title>
+<title>পাটঘর | পাটের ব্যাগের দোকান (ডেমো)</title>
 <meta name="description" content="অনলাইন শপের নমুনা পেজ। এখানে আসল অর্ডার নেওয়া হয় না।">
 <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
-:root{--ink:#14183a;--muted:#5a5f7d;--bg:#f6f6fb;--card:#fff;--brand:#3b34d1;--sun:#ffc531;--line:#e4e4ef}
+:root{--ink:#21301f;--muted:#5d6757;--bg:#f7f3ea;--card:#fff;--brand:#2f6b3a;--sun:#f2c14e;--line:#e6dfcf}
 *{box-sizing:border-box;margin:0;padding:0}
 [hidden]{display:none!important}
 html{scroll-behavior:smooth}
@@ -24,18 +24,13 @@ button{font:inherit;cursor:pointer;border:0;border-radius:10px}
 .hero{display:grid;grid-template-columns:1.1fr .9fr;gap:32px;align-items:center;padding:32px 0 56px}
 h1{font-size:clamp(32px,6vw,54px);line-height:1.25}
 .hero p{color:var(--muted);font-size:19px;margin:14px 0 24px;max-width:32ch}
-.stage{height:300px;display:grid;place-items:center;perspective:900px}
-.cube{width:150px;height:150px;position:relative;transform-style:preserve-3d;animation:spin 16s linear infinite}
-.face{position:absolute;inset:0;display:grid;grid-template-columns:repeat(3,1fr);gap:5px;padding:5px;background:#101223;border-radius:10px}
-.face i{border-radius:6px}
-@keyframes spin{from{transform:rotateX(-26deg) rotateY(0)}to{transform:rotateX(-26deg) rotateY(360deg)}}
-@media(prefers-reduced-motion:reduce){.cube{animation:none;transform:rotateX(-26deg) rotateY(-38deg)}}
+.stage{display:grid;place-items:center}
+.stage svg{width:min(320px,80%)}
 h2{font-size:28px;margin-bottom:18px}
 section{padding:24px 0}
 .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:18px}
 .item{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px;display:flex;flex-direction:column;gap:8px}
-.flat{width:120px;margin:6px auto;display:grid;gap:5px;padding:7px;background:#101223;border-radius:12px}
-.flat i{aspect-ratio:1;border-radius:5px}
+.item svg{width:150px;margin:0 auto}
 .item p{color:var(--muted);font-size:15px;flex:1}
 .price{font-size:22px;font-weight:700}
 .steps{list-style:none;display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:18px;counter-reset:s}
@@ -54,35 +49,35 @@ input,select,textarea{width:100%;font:inherit;padding:10px;border:1px solid var(
 .actions{display:flex;gap:10px;margin-top:16px}
 .ghost{background:var(--bg);padding:11px 18px}
 .bar{position:fixed;left:0;right:0;bottom:0;background:var(--card);border-top:1px solid var(--line);padding:11px 20px;display:none;justify-content:space-between;align-items:center}
-@media(max-width:720px){.hero{grid-template-columns:1fr;padding-top:8px}.stage{height:240px;order:-1}.bar{display:flex}}
+@media(max-width:720px){.hero{grid-template-columns:1fr;padding-top:8px}.stage{order:-1}.stage svg{width:210px}.bar{display:flex}}
 </style>
 </head>
 <body>
 <div class="note">এটি একটি নমুনা (ডেমো) পেজ। দাম ও পণ্য কাল্পনিক, কোনো অর্ডার পাঠানো হয় না।</div>
 <div class="wrap">
 <header>
-  <div class="logo">কিউব<span>ঘর</span></div>
+  <div class="logo">পাট<span>ঘর</span></div>
   <button class="cartbtn" data-cart>ঝুড়ি (<b class="count">০</b>)</button>
 </header>
 
 <div class="hero">
   <div>
-    <h1>মোবাইল রেখে একটু মাথা খাটান</h1>
-    <p>ছোট থেকে বড়, সবার জন্য রঙিন পাজল কিউব। পছন্দেরটা বেছে নিন, পণ্য হাতে পেয়ে টাকা দিন।</p>
-    <a class="btn" href="#shop">কিউব দেখুন</a>
+    <h1>বাজারে, অফিসে, সাথে পাটের ব্যাগ</h1>
+    <p>দেশি পাটের ব্যাগ, রোজ ব্যবহারের জন্য। পছন্দেরটা বেছে নিন, পণ্য হাতে পেয়ে টাকা দিন।</p>
+    <a class="btn" href="#shop">ব্যাগ দেখুন</a>
   </div>
-  <div class="stage" aria-hidden="true"><div class="cube" id="cube"></div></div>
+  <div class="stage" id="art" aria-hidden="true"></div>
 </div>
 
 <section id="shop">
-  <h2>আমাদের কিউব</h2>
+  <h2>আমাদের ব্যাগ</h2>
   <div class="grid" id="products"></div>
 </section>
 
 <section>
   <h2>যেভাবে অর্ডার করবেন</h2>
   <ol class="steps">
-    <li><b>কিউব বাছুন</b><br>পছন্দের কিউব ঝুড়িতে যোগ করুন।</li>
+    <li><b>ব্যাগ বাছুন</b><br>পছন্দের ব্যাগ ঝুড়িতে যোগ করুন।</li>
     <li><b>ঠিকানা দিন</b><br>নাম, মোবাইল নম্বর আর ঠিকানা লিখুন।</li>
     <li><b>হাতে পেয়ে টাকা দিন</b><br>ক্যাশ অন ডেলিভারি।</li>
   </ol>
@@ -91,8 +86,8 @@ input,select,textarea{width:100%;font:inherit;padding:10px;border:1px solid var(
 <section>
   <h2>সাধারণ প্রশ্ন</h2>
   <details><summary>ডেলিভারি চার্জ কত?</summary><p>এই নমুনায় ঢাকার ভেতরে ৳৭০, বাইরে ৳১৩০ ধরা হয়েছে।</p></details>
-  <details><summary>নতুনদের জন্য কোনটা ভালো?</summary><p>২×২ দিয়ে শুরু করলে নিয়মটা বুঝতে সুবিধা হয়। তারপর ৩×৩ ধরুন।</p></details>
-  <details><summary>কত বছর বয়সীদের জন্য?</summary><p>ছোট যন্ত্রাংশ খুলে যেতে পারে, তাই খুব ছোট শিশুর হাতে একা দেবেন না।</p></details>
+  <details><summary>কোন সাইজটা নেব?</summary><p>টিফিন আর ছোট জিনিসের জন্য ছোট ব্যাগ, বাজার করার জন্য বড় ব্যাগ।</p></details>
+  <details><summary>যত্ন নেব কীভাবে?</summary><p>ভেজা কাপড় দিয়ে মুছে ছায়ায় শুকান। পানিতে ডুবিয়ে ধোবেন না।</p></details>
 </section>
 
 <footer>নমুনা পেজটি বানিয়েছে MN Growth</footer>
@@ -120,25 +115,23 @@ input,select,textarea{width:100%;font:inherit;padding:10px;border:1px solid var(
 </dialog>
 
 <script>
-const C=['#e5383b','#ff8c1a','#ffd21e','#1fae5b','#2667ff','#f4f4f8'];
 const bn=n=>n.toLocaleString('bn-BD');
 const $=s=>document.querySelector(s);
-const tiles=(n,seed)=>Array.from({length:n*n},(_,i)=>`<i style="background:${C[(i*7+seed*5+(i>>1))%6]}"></i>`).join('');
-const sides=['translateZ(75px)','rotateY(90deg) translateZ(75px)','rotateY(180deg) translateZ(75px)','rotateY(-90deg) translateZ(75px)','rotateX(90deg) translateZ(75px)','rotateX(-90deg) translateZ(75px)'];
-$('#cube').innerHTML=sides.map((t,i)=>`<div class="face" style="transform:${t}">${tiles(3,i+1)}</div>`).join('');
+const bag=(c,s)=>`<svg viewBox="0 0 120 130" aria-hidden="true"><path d="M40 48V32a20 20 0 0 1 40 0v16" fill="none" stroke="#7a5a32" stroke-width="7" stroke-linecap="round"/><path d="M18 44h84l8 76a6 6 0 0 1-6 7H16a6 6 0 0 1-6-7z" fill="${c}"/><path d="M18 44h84l1 10H17z" fill="#00000022"/><rect x="${60-s}" y="${86-s/2}" width="${s*2}" height="${s}" rx="4" fill="#fff8e8"/></svg>`;
+$('#art').innerHTML=bag('#c89b5c',26);
 
 const items=[
-  {name:'২×২ মিনি কিউব',text:'শুরু করার জন্য সহজ, ছোট হাতে ধরতে আরাম।',price:180,n:2},
-  {name:'৩×৩ ক্লাসিক কিউব',text:'চেনা কিউব। স্টিকার ছাড়া রঙিন বডি।',price:290,n:3},
-  {name:'৪×৪ চ্যালেঞ্জ কিউব',text:'৩×৩ পারলে এবার এটা চেষ্টা করুন।',price:520,n:4}
+  {name:'ছোট টিফিন ব্যাগ',text:'টিফিন বক্স আর পানির বোতল নেওয়ার জন্য।',price:220,c:'#b9874a',s:14},
+  {name:'অফিস টোট ব্যাগ',text:'ফাইল, খাতা আর রোজকার জিনিস রাখার জন্য।',price:450,c:'#5f7d4e',s:20},
+  {name:'বড় বাজারের ব্যাগ',text:'চওড়া তলা আর মোটা হাতল।',price:350,c:'#a4553d',s:26}
 ];
-$('#products').innerHTML=items.map((p,i)=>`<article class="item"><div class="flat" style="grid-template-columns:repeat(${p.n},1fr)" aria-hidden="true">${tiles(p.n,i+2)}</div><h3>${p.name}</h3><p>${p.text}</p><div class="price">৳${bn(p.price)}</div><button class="btn" data-add="${i}">ঝুড়িতে যোগ করুন</button></article>`).join('');
+$('#products').innerHTML=items.map((p,i)=>`<article class="item">${bag(p.c,p.s)}<h3>${p.name}</h3><p>${p.text}</p><div class="price">৳${bn(p.price)}</div><button class="btn" data-add="${i}">ঝুড়িতে যোগ করুন</button></article>`).join('');
 
 const qty=[0,0,0];
 function render(){
   const n=qty.reduce((a,b)=>a+b,0);
   document.querySelectorAll('.count').forEach(e=>e.textContent=bn(n));
-  $('#lines').innerHTML=n?qty.map((q,i)=>q?`<div class="row"><span>${items[i].name}</span><span><button type="button" data-step="${i},-1" aria-label="কমান">−</button> ${bn(q)} <button type="button" data-step="${i},1" aria-label="বাড়ান">+</button></span></div>`:'').join(''):'<p>ঝুড়ি খালি। আগে একটি কিউব যোগ করুন।</p>';
+  $('#lines').innerHTML=n?qty.map((q,i)=>q?`<div class="row"><span>${items[i].name}</span><span><button type="button" data-step="${i},-1" aria-label="কমান">−</button> ${bn(q)} <button type="button" data-step="${i},1" aria-label="বাড়ান">+</button></span></div>`:'').join(''):'<p>ঝুড়ি খালি। আগে একটি ব্যাগ যোগ করুন।</p>';
   $('#fields').hidden=$('#submit').hidden=!n;
   $('#fields').disabled=!n;
   $('#fields').querySelectorAll('input,textarea').forEach(e=>e.disabled=!n);
