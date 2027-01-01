@@ -6,92 +6,130 @@
 <meta name="robots" content="noindex">
 <title>পাটঘর | পাটের ব্যাগের দোকান (ডেমো)</title>
 <meta name="description" content="অনলাইন শপের নমুনা পেজ। এখানে আসল অর্ডার নেওয়া হয় না।">
-<link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&family=Tiro+Bangla:ital@0;1&display=swap" rel="stylesheet">
 <style>
-:root{--ink:#21301f;--muted:#5d6757;--bg:#f7f3ea;--card:#fff;--brand:#2f6b3a;--sun:#f2c14e;--line:#e6dfcf}
+:root{--ink:#22201c;--muted:#655e51;--paper:#f3ede1;--sheet:#fbf8f1;--neel:#1f3552;--lal:#a8402c;--haldi:#d99a2b;--line:#d8ceb9}
 *{box-sizing:border-box;margin:0;padding:0}
 [hidden]{display:none!important}
 html{scroll-behavior:smooth}
-body{font-family:'Hind Siliguri',system-ui,sans-serif;background:var(--bg);color:var(--ink);line-height:1.65;padding-bottom:76px}
-.wrap{max-width:1040px;margin:auto;padding:0 20px}
-.note{background:var(--sun);text-align:center;font-size:14px;font-weight:600;padding:6px 12px}
-header{display:flex;justify-content:space-between;align-items:center;padding:16px 0}
-.logo{font-size:22px;font-weight:700}
-.logo span{color:var(--brand)}
-button{font:inherit;cursor:pointer;border:0;border-radius:10px}
-.btn{background:var(--brand);color:#fff;font-weight:600;padding:11px 20px;text-decoration:none;display:inline-block;border-radius:10px}
-.cartbtn{background:var(--card);border:1px solid var(--line);padding:8px 14px;font-weight:600}
-.hero{display:grid;grid-template-columns:1.1fr .9fr;gap:32px;align-items:center;padding:32px 0 56px}
-h1{font-size:clamp(32px,6vw,54px);line-height:1.25}
-.hero p{color:var(--muted);font-size:19px;margin:14px 0 24px;max-width:32ch}
-.stage{display:grid;place-items:center}
-.stage svg{width:min(320px,80%)}
-h2{font-size:28px;margin-bottom:18px}
-section{padding:24px 0}
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:18px}
-.item{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px;display:flex;flex-direction:column;gap:8px}
-.item svg{width:150px;margin:0 auto}
-.item p{color:var(--muted);font-size:15px;flex:1}
-.price{font-size:22px;font-weight:700}
-.steps{list-style:none;display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:18px;counter-reset:s}
-.steps li{counter-increment:s;border-top:3px solid var(--brand);padding-top:12px}
-.steps li::before{content:counter(s,bengali);display:block;font-size:30px;font-weight:700;color:var(--brand)}
-details{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px 16px;margin-bottom:10px}
-summary{font-weight:600;cursor:pointer}
-footer{color:var(--muted);font-size:14px;text-align:center;padding:32px 0}
-dialog{border:0;border-radius:18px;padding:22px;width:min(440px,92vw);margin:auto;color:var(--ink)}
-dialog::backdrop{background:rgba(10,12,30,.6)}
+body{font-family:'Hind Siliguri',system-ui,sans-serif;background:var(--paper);color:var(--ink);line-height:1.7;padding-bottom:76px}
+h1,h2,h3,.logo,.price{font-family:'Tiro Bangla','Noto Serif Bengali',serif;font-weight:400}
+.wrap{max-width:1120px;margin:auto;padding:0 24px}
+.note{background:var(--ink);color:var(--paper);text-align:center;font-size:13px;padding:5px 12px}
+header{display:flex;align-items:center;gap:28px;padding:18px 0;border-bottom:1px solid var(--line)}
+.logo{font-size:30px;line-height:1.1;margin-right:auto}
+.logo small{display:block;font-family:'Hind Siliguri',sans-serif;font-size:12px;color:var(--muted)}
+header a{color:var(--ink);text-decoration:none;font-size:16px}
+header a:hover{text-decoration:underline;text-underline-offset:5px}
+button{font:inherit;color:inherit;cursor:pointer;border:0;background:none}
+:focus-visible{outline:3px solid var(--haldi);outline-offset:2px}
+.btn{background:var(--lal);color:#fff;font-weight:600;padding:12px 24px;text-decoration:none;display:inline-block;border-radius:3px}
+.btn:hover{background:#8c3323}
+.cartbtn{border:1px solid var(--ink);border-radius:3px;padding:7px 14px;font-weight:600}
+.hero{display:grid;grid-template-columns:1fr 1fr;margin-top:28px;background:var(--neel);color:#f6efe0}
+.hero .copy{padding:64px 48px;align-self:center}
+h1{font-size:clamp(36px,5.4vw,62px);line-height:1.28}
+h1 em{font-style:normal;color:#eab45a}
+.hero p{font-size:18px;margin:18px 0 30px;max-width:34ch;color:#d5dbe4}
+.stage{background:#cbb48c;min-height:430px;display:grid;place-items:center;padding:24px;overflow:hidden}
+.stage svg{width:min(340px,82%);height:auto}
+.facts{display:flex;flex-wrap:wrap;justify-content:space-between;gap:6px 24px;padding:14px 0;border-bottom:1px dashed #9d8e6f;font-size:15px;color:var(--muted)}
+section{padding-top:68px;scroll-margin-top:12px}
+h2{font-size:34px;line-height:1.35;margin-bottom:6px}
+.sub{color:var(--muted);margin-bottom:28px}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:28px}
+.item{display:flex;flex-direction:column}
+.shot{aspect-ratio:4/5;display:grid;place-items:center;overflow:hidden}
+.shot svg{width:78%;height:auto;transition:transform .35s}
+.item:hover .shot svg{transform:translateY(-6px)}
+.line{display:flex;justify-content:space-between;align-items:baseline;gap:12px;margin-top:14px;border-bottom:1px solid var(--ink);padding-bottom:6px}
+.item h3{font-size:23px}
+.price{font-size:23px;white-space:nowrap}
+.item p{color:var(--muted);font-size:15px;margin:8px 0 14px;flex:1}
+.add{align-self:flex-start;font-weight:600;color:var(--lal);padding:4px 0;border-bottom:2px solid var(--lal)}
+.split{display:grid;grid-template-columns:.8fr 1.2fr;gap:48px;border-top:1px solid var(--line);margin-top:76px;padding-top:44px}
+.split section,.split h2{padding-top:0}
+.steps{list-style:none;counter-reset:s}
+.steps li{counter-increment:s;display:grid;grid-template-columns:56px 1fr;padding:18px 0;border-bottom:1px solid var(--line)}
+.steps li::before{content:counter(s,bengali);font-family:'Tiro Bangla',serif;font-size:38px;line-height:1.2;color:var(--lal);grid-row:span 2}
+.steps b{font-size:19px}
+.steps span{color:var(--muted)}
+details{border-bottom:1px solid var(--line);padding:18px 0}
+summary{font-weight:600;font-size:19px;cursor:pointer;list-style:none;display:flex;justify-content:space-between;gap:12px}
+summary::-webkit-details-marker{display:none}
+summary::after{content:'+';color:var(--lal);font-size:24px;line-height:1}
+details[open] summary::after{content:'−'}
+details p{color:var(--muted);padding-top:8px}
+footer{margin-top:76px;background:var(--ink);color:#cfc8b8;font-size:14px;text-align:center;padding:36px 20px}
+footer b{display:block;font-family:'Tiro Bangla',serif;font-weight:400;font-size:28px;color:var(--paper)}
+dialog{border:0;border-radius:4px;padding:26px;width:min(460px,94vw);margin:auto;color:var(--ink);background:var(--sheet)}
+dialog::backdrop{background:rgba(25,22,18,.65)}
+dialog h2{font-size:28px}
 label{display:block;font-weight:600;font-size:15px;margin-top:10px}
-input,select,textarea{width:100%;font:inherit;padding:10px;border:1px solid var(--line);border-radius:10px;margin-top:4px}
+input,select,textarea{width:100%;font:inherit;padding:10px;background:#fff;border:1px solid var(--line);border-radius:3px;margin-top:4px}
 .row{display:flex;justify-content:space-between;align-items:center;gap:10px;border-bottom:1px solid var(--line);padding:8px 0}
-.row button{width:32px;height:32px;background:var(--bg)}
-.total{font-size:19px;font-weight:700;margin:10px 0}
+.row button{width:32px;height:32px;border:1px solid var(--line);border-radius:3px}
+.total{font-size:20px;font-weight:700;margin:12px 0}
 .actions{display:flex;gap:10px;margin-top:16px}
-.ghost{background:var(--bg);padding:11px 18px}
-.bar{position:fixed;left:0;right:0;bottom:0;background:var(--card);border-top:1px solid var(--line);padding:11px 20px;display:none;justify-content:space-between;align-items:center}
-@media(max-width:720px){.hero{grid-template-columns:1fr;padding-top:8px}.stage{order:-1}.stage svg{width:210px}.bar{display:flex}}
+.ghost{border:1px solid var(--line);border-radius:3px;padding:11px 18px}
+.bar{position:fixed;left:0;right:0;bottom:0;background:var(--sheet);border-top:1px solid var(--ink);padding:11px 20px;display:none;justify-content:space-between;align-items:center}
+@media(min-width:721px){body{padding-bottom:0}}
+@media(max-width:720px){
+.wrap{padding:0 16px}header{gap:12px}header a{display:none}
+.hero{grid-template-columns:1fr;margin-top:16px}.hero .copy{padding:32px 22px 38px}.stage{order:-1;min-height:280px}.stage svg{width:220px}
+.facts{display:block}
+.grid{grid-template-columns:1fr;gap:40px}.split{grid-template-columns:1fr;gap:40px;margin-top:56px}
+.bar{display:flex}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
 </style>
 </head>
 <body>
 <div class="note">এটি একটি নমুনা (ডেমো) পেজ। দাম ও পণ্য কাল্পনিক, কোনো অর্ডার পাঠানো হয় না।</div>
 <div class="wrap">
 <header>
-  <div class="logo">পাট<span>ঘর</span></div>
+  <div class="logo">পাটঘর<small>দেশি পাটের ব্যাগ</small></div>
+  <a href="#shop">ব্যাগ</a>
+  <a href="#how">অর্ডার</a>
+  <a href="#faq">প্রশ্ন</a>
   <button class="cartbtn" data-cart>ঝুড়ি (<b class="count">০</b>)</button>
 </header>
 
 <div class="hero">
-  <div>
-    <h1>বাজারে, অফিসে, সাথে পাটের ব্যাগ</h1>
-    <p>দেশি পাটের ব্যাগ, রোজ ব্যবহারের জন্য। পছন্দেরটা বেছে নিন, পণ্য হাতে পেয়ে টাকা দিন।</p>
-    <a class="btn" href="#shop">ব্যাগ দেখুন</a>
+  <div class="copy">
+    <h1>পলিথিন থাক,<br><em>পাটের ব্যাগ</em> নিন</h1>
+    <p>বাজার, অফিস আর টিফিনের জন্য তিন মাপের ব্যাগ। হাতে পেয়ে দেখে তারপর টাকা দিন।</p>
+    <a class="btn" href="#shop">ব্যাগগুলো দেখুন</a>
   </div>
   <div class="stage" id="art" aria-hidden="true"></div>
 </div>
+<div class="facts"><span>ক্যাশ অন ডেলিভারি</span><span>ঢাকার ভেতরে ৳৭০, বাইরে ৳১৩০</span><span>ভেজা কাপড়ে মুছলেই পরিষ্কার</span></div>
 
 <section id="shop">
-  <h2>আমাদের ব্যাগ</h2>
+  <h2>কোনটা আপনার কাজে লাগবে?</h2>
+  <p class="sub">কী নেবেন, সেটা ভেবে মাপ বেছে নিন।</p>
   <div class="grid" id="products"></div>
 </section>
 
-<section>
-  <h2>যেভাবে অর্ডার করবেন</h2>
+<div class="split">
+<section id="how">
+  <h2>অর্ডার করবেন যেভাবে</h2>
   <ol class="steps">
-    <li><b>ব্যাগ বাছুন</b><br>পছন্দের ব্যাগ ঝুড়িতে যোগ করুন।</li>
-    <li><b>ঠিকানা দিন</b><br>নাম, মোবাইল নম্বর আর ঠিকানা লিখুন।</li>
-    <li><b>হাতে পেয়ে টাকা দিন</b><br>ক্যাশ অন ডেলিভারি।</li>
+    <li><b>ব্যাগ বাছুন</b><span>পছন্দেরটা ঝুড়িতে রাখুন।</span></li>
+    <li><b>ঠিকানা দিন</b><span>নাম, মোবাইল নম্বর আর ঠিকানা লিখুন।</span></li>
+    <li><b>হাতে পেয়ে টাকা দিন</b><span>আগে কোনো টাকা পাঠাতে হয় না।</span></li>
   </ol>
 </section>
 
-<section>
-  <h2>সাধারণ প্রশ্ন</h2>
-  <details><summary>ডেলিভারি চার্জ কত?</summary><p>এই নমুনায় ঢাকার ভেতরে ৳৭০, বাইরে ৳১৩০ ধরা হয়েছে।</p></details>
+<section id="faq">
+  <h2>অনেকে জানতে চান</h2>
+  <details open><summary>ডেলিভারি চার্জ কত?</summary><p>এই নমুনায় ঢাকার ভেতরে ৳৭০, বাইরে ৳১৩০ ধরা হয়েছে।</p></details>
   <details><summary>কোন সাইজটা নেব?</summary><p>টিফিন আর ছোট জিনিসের জন্য ছোট ব্যাগ, বাজার করার জন্য বড় ব্যাগ।</p></details>
   <details><summary>যত্ন নেব কীভাবে?</summary><p>ভেজা কাপড় দিয়ে মুছে ছায়ায় শুকান। পানিতে ডুবিয়ে ধোবেন না।</p></details>
 </section>
-
-<footer>নমুনা পেজটি বানিয়েছে MN Growth</footer>
 </div>
+</div>
+
+<footer><b>পাটঘর</b>নমুনা পেজটি বানিয়েছে MN Growth</footer>
 
 <div class="bar"><b>ঝুড়িতে <span class="count">০</span>টা</b><button class="btn" data-cart>অর্ডার করুন</button></div>
 
@@ -117,21 +155,40 @@ input,select,textarea{width:100%;font:inherit;padding:10px;border:1px solid var(
 <script>
 const bn=n=>n.toLocaleString('bn-BD');
 const $=s=>document.querySelector(s);
-const bag=(c,s)=>`<svg viewBox="0 0 120 130" aria-hidden="true"><path d="M40 48V32a20 20 0 0 1 40 0v16" fill="none" stroke="#7a5a32" stroke-width="7" stroke-linecap="round"/><path d="M18 44h84l8 76a6 6 0 0 1-6 7H16a6 6 0 0 1-6-7z" fill="${c}"/><path d="M18 44h84l1 10H17z" fill="#00000022"/><rect x="${60-s}" y="${86-s/2}" width="${s*2}" height="${s}" rx="4" fill="#fff8e8"/></svg>`;
-$('#art').innerHTML=bag('#c89b5c',26);
+let uid=0;
+// jute bag: woven texture, stitched hem, rope handles, block-printed band
+function bag(c,w,h,band){
+  const id='w'+(uid++),x=120-w/2,y=262-h,k=w*.04;
+  const shape=`M${x+k} ${y}H${x+w-k}L${x+w} 262Q120 270 ${x} 262Z`;
+  const handle=d=>`<path d="M${120-w*.24} ${y+14}C${120-w*.24} ${y-h*.42+d} ${120+w*.24} ${y-h*.42+d} ${120+w*.24} ${y+14}" fill="none" stroke="#6f5129" stroke-width="9" stroke-linecap="round"/><path d="M${120-w*.24} ${y+14}C${120-w*.24} ${y-h*.42+d} ${120+w*.24} ${y-h*.42+d} ${120+w*.24} ${y+14}" fill="none" stroke="#b08a54" stroke-width="3" stroke-dasharray="3 5"/>`;
+  let print='';
+  const by=y+h*.52;
+  for(let i=x+18;i<x+w-12;i+=22) print+=`<path d="M${i} ${by-7}l6 7-6 7-6-7z" fill="#f3e6c8"/><circle cx="${i+11}" cy="${by}" r="2" fill="#f3e6c8"/>`;
+  return `<svg viewBox="0 0 240 290" aria-hidden="true">
+<defs><pattern id="${id}" width="6" height="6" patternUnits="userSpaceOnUse"><path d="M0 1.500H6M0 4.500H6" stroke="#000" stroke-opacity=".13"/><path d="M1.500 0V6" stroke="#fff" stroke-opacity=".16"/><path d="M4.500 0V6" stroke="#000" stroke-opacity=".07"/></pattern></defs>
+<ellipse cx="128" cy="270" rx="${w*.6}" ry="8" fill="#000" opacity=".16"/>
+${handle(-10)}
+<path d="${shape}" fill="${c}"/><path d="${shape}" fill="url(#${id})"/>
+<path d="M${x+w*.8} ${y}H${x+w-k}L${x+w} 262Q${x+w*.9} 266 ${x+w*.8} 266Z" fill="#000" opacity=".14"/>
+<rect x="${x+k*.55}" y="${by-17}" width="${w-k*1.100}" height="34" fill="${band}"/>${print}
+${handle(12)}
+<path d="M${x+k} ${y+14}H${x+w-k}" stroke="#f1e3c2" stroke-width="1.600" stroke-dasharray="6 4" opacity=".8"/>
+</svg>`;
+}
+$('#art').innerHTML=bag('#a8773f',176,168,'#1f3552');
 
 const items=[
-  {name:'ছোট টিফিন ব্যাগ',text:'টিফিন বক্স আর পানির বোতল নেওয়ার জন্য।',price:220,c:'#b9874a',s:14},
-  {name:'অফিস টোট ব্যাগ',text:'ফাইল, খাতা আর রোজকার জিনিস রাখার জন্য।',price:450,c:'#5f7d4e',s:20},
-  {name:'বড় বাজারের ব্যাগ',text:'চওড়া তলা আর মোটা হাতল।',price:350,c:'#a4553d',s:26}
+  {name:'টিফিন ব্যাগ',text:'টিফিন বক্স আর পানির বোতল ধরে যায়।',price:220,c:'#b98d52',w:118,h:112,band:'#a8402c',bg:'#e7d9bd'},
+  {name:'অফিস টোট',text:'ফাইল, খাতা আর রোজকার টুকিটাকির জন্য।',price:450,c:'#5c7050',w:148,h:172,band:'#2c3b29',bg:'#d9d3c0'},
+  {name:'বাজারের ব্যাগ',text:'চওড়া তলা আর মোটা হাতল, সপ্তাহের বাজারের জন্য।',price:350,c:'#a5553a',w:190,h:160,band:'#5c2a1d',bg:'#ead3c2'}
 ];
-$('#products').innerHTML=items.map((p,i)=>`<article class="item">${bag(p.c,p.s)}<h3>${p.name}</h3><p>${p.text}</p><div class="price">৳${bn(p.price)}</div><button class="btn" data-add="${i}">ঝুড়িতে যোগ করুন</button></article>`).join('');
+$('#products').innerHTML=items.map((p,i)=>`<article class="item"><div class="shot" style="background:${p.bg}">${bag(p.c,p.w,p.h,p.band)}</div><div class="line"><h3>${p.name}</h3><span class="price">৳${bn(p.price)}</span></div><p>${p.text}</p><button class="add" data-add="${i}">ঝুড়িতে রাখুন</button></article>`).join('');
 
 const qty=[0,0,0];
 function render(){
   const n=qty.reduce((a,b)=>a+b,0);
   document.querySelectorAll('.count').forEach(e=>e.textContent=bn(n));
-  $('#lines').innerHTML=n?qty.map((q,i)=>q?`<div class="row"><span>${items[i].name}</span><span><button type="button" data-step="${i},-1" aria-label="কমান">−</button> ${bn(q)} <button type="button" data-step="${i},1" aria-label="বাড়ান">+</button></span></div>`:'').join(''):'<p>ঝুড়ি খালি। আগে একটি ব্যাগ যোগ করুন।</p>';
+  $('#lines').innerHTML=n?qty.map((q,i)=>q?`<div class="row"><span>${items[i].name}</span><span><button type="button" data-step="${i},-1" aria-label="কমান">−</button> ${bn(q)} <button type="button" data-step="${i},1" aria-label="বাড়ান">+</button></span></div>`:'').join(''):'<p>ঝুড়ি খালি। আগে একটি ব্যাগ রাখুন।</p>';
   $('#fields').hidden=$('#submit').hidden=!n;
   $('#fields').disabled=!n;
   $('#fields').querySelectorAll('input,textarea').forEach(e=>e.disabled=!n);
@@ -140,7 +197,7 @@ function render(){
 }
 document.addEventListener('click',e=>{
   const add=e.target.closest('[data-add]'),step=e.target.closest('[data-step]');
-  if(add){qty[add.dataset.add]++;render();add.textContent='যোগ হয়েছে ✓';setTimeout(()=>add.textContent='ঝুড়িতে যোগ করুন',1200)}
+  if(add){qty[add.dataset.add]++;render();add.textContent='ঝুড়িতে রাখা হলো';setTimeout(()=>add.textContent='ঝুড়িতে রাখুন',1200)}
   if(step){const[i,d]=step.dataset.step.split(',').map(Number);qty[i]=Math.max(0,qty[i]+d);render()}
   if(e.target.closest('[data-cart]')){$('#done').hidden=true;$('#lines').hidden=false;render();$('#dlg').showModal()}
 });
